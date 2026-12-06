@@ -286,7 +286,7 @@ if (fine && !reduce) {
   const heroBg = $('.hero__bg'), heroCopy = $('.hero__copy'), hero = $('.hero');
   hero.addEventListener('pointermove', e => {
     const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    heroBg.style.translate = `${(-x * 18).toFixed(1)}px ${(-y * 12).toFixed(1)}px`;
+    heroBg.style.translate = `${(-x * 18).toFixed(1)}px 0`;   // horizontal only: the image always starts at the top edge
     heroCopy.style.translate = `${(x * 10).toFixed(1)}px ${(y * 8).toFixed(1)}px`;
   });
 }
@@ -308,10 +308,9 @@ const startAnimations = () => {
 
   // Hero entrance
   from('[data-hero]', { y: 40, opacity: 0, duration: 1.1, stagger: .12, ease: 'power4.out', delay: .35 });
-  g.fromTo('.hero__line', { '--s': 0 }, { '--s': 1, duration: 1, ease: 'power3.inOut', delay: 1.1 });
+  if ($('.hero__line')) g.fromTo('.hero__line', { '--s': 0 }, { '--s': 1, duration: 1, ease: 'power3.inOut', delay: 1.1 });
   from('.rail li', { x: -30, opacity: 0, duration: .7, stagger: .07, ease: 'back.out(2)', delay: .9 });
   from('.hdr__in > *', { y: -30, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', delay: .2 });
-  g.to('.hero__bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   g.to('.hero__copy', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'center center', end: 'bottom top', scrub: true } });
 
   // Section signs: duck pops up with its sign
